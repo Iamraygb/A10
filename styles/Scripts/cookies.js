@@ -30,3 +30,38 @@ function getCookie() {
     // Return an empty string if no cookie is found
     return "";
 }
+
+// Check if the visitor already has a saved cookie
+function checkCookie() {
+
+    let color = getCookie();
+
+    let result = document.getElementById("result");
+
+    // Display the saved color if the cookie exists
+    if (color != "") {
+
+        result.textContent = "Your favorite color is " + color + ".";
+
+    } else {
+
+        // Ask the visitor to enter a favorite color
+        color = prompt("What is your favorite color?");
+
+        if (color != null && color.trim() != "") {
+
+            setCookie(color.trim());
+
+            result.textContent =
+                "Your color has been saved. Refresh the page to see it.";
+
+        } else {
+
+            result.textContent =
+                "No color was entered. Refresh the page to try again.";
+        }
+    }
+}
+
+// Run the function when the page loads
+checkCookie();
